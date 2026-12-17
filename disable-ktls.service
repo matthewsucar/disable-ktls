@@ -1,0 +1,13 @@
+[Unit]
+Description=Workaround DirtyWrap
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/ncar/sbin/disable-ktls
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
