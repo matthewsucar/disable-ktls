@@ -32,7 +32,7 @@ systemctl enable disable-ktls
 
 ```
 
-You might want to install it elsewhere and will need to edit the unit file accordingly.
+You might want to install it elsewhere and will need to edit the unit file accordingly (potentially also to pass the location of your cgroupv2 mount)
 
 The rest of this document is the default README provided by https://github.com/aya-rs/aya-template (cargo generate). Included here in case it also helps anyone....
 
