@@ -1,5 +1,43 @@
 # disable-ktls
 
+This program refuses permission for the setsockopt() call required to use kTLS. It attaches to a cgroupv2, probably the root cgroupv2 in order to globally mitigate the security issue for which it was designed. If you cgroupv2 is not mounted at /sys/fs/cgroup you'll need to pass the path to the root of the cgroupv2 hierarchy. On SLES you probably need this:
+
+disable-ktls -c /sys/fs/cgroup/unified
+
+If you get an error about "bpf_link_create"
+
+If you don't have a rust toolchain, you can most likely build this as follows:
+
+```
+
+module purge --force
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+rustup install stable
+rustup toolchain install nightly --component rust-src
+cargo install binstall
+cargo binstall bpf-linker
+git clone https://github.com/matthewsucar/disable-ktls.git
+cd disable-ktls
+cargo build
+
+```
+
+A sample systemd unit file is provided. I installed this as follows:
+
+```
+cp target/debug/disable-ktls /opt/ncar/sbin/
+cp disable-ktls.service /etc/systemd/system/
+systemctl start disable-ktls
+systemctl enable disable-ktls
+
+```
+
+You might want to install it elsewhere and will need to edit the unit file accordingly.
+
+The rest of this document is the default README provided by https://github.com/aya-rs/aya-template (cargo generate). Included here in case it also helps anyone....
+
+
+
 ## Prerequisites
 
 1. stable rust toolchains: `rustup toolchain install stable`
